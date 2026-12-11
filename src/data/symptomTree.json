@@ -1,0 +1,662 @@
+{
+  "complaints": [
+    {
+      "id": "demam",
+      "label": "Demam",
+      "subtitle": "Suhu tubuh naik, meriang, atau terasa panas",
+      "iconName": "thermometer",
+      "startNodeId": "demam-1"
+    },
+    {
+      "id": "sakit-kepala",
+      "label": "Sakit Kepala",
+      "subtitle": "Pusing, kepala terasa berat, atau berdenyut",
+      "iconName": "brain",
+      "startNodeId": "kepala-1"
+    },
+    {
+      "id": "pencernaan",
+      "label": "Masalah Pencernaan",
+      "subtitle": "Mual, nyeri ulu hati, kembung, atau diare",
+      "iconName": "stomach",
+      "startNodeId": "cerna-1"
+    },
+    {
+      "id": "batuk-pilek",
+      "label": "Batuk & Pilek",
+      "subtitle": "Hidung tersumbat, bersin, atau tenggorokan gatal",
+      "iconName": "wind",
+      "startNodeId": "napas-1"
+    },
+    {
+      "id": "kelelahan",
+      "label": "Lemas & Kelelahan",
+      "subtitle": "Tubuh terasa tidak bertenaga atau kurang fokus",
+      "iconName": "battery",
+      "startNodeId": "lelah-1"
+    }
+  ],
+  "nodes": {
+    "demam-1": {
+      "id": "demam-1",
+      "question": "Apakah demam disertai salah satu tanda berat berikut?",
+      "helperText": "Sesak napas, leher kaku, ruam merah menyebar cepat, kejang, atau linglung.",
+      "options": [
+        {
+          "label": "Ya, ada salah satu tanda di atas",
+          "description": "Memerlukan evaluasi medis secepatnya",
+          "outcomeId": "out-demam-darurat"
+        },
+        {
+          "label": "Tidak ada",
+          "description": "Kesadaran baik dan tidak sesak",
+          "nextNodeId": "demam-2"
+        }
+      ]
+    },
+    "demam-2": {
+      "id": "demam-2",
+      "question": "Sudah berapa lama demam berlangsung?",
+      "options": [
+        {
+          "label": "Kurang dari 3 hari",
+          "description": "Baru muncul hari ini atau 1–2 hari terakhir",
+          "nextNodeId": "demam-3"
+        },
+        {
+          "label": "3 hari atau lebih tanpa perbaikan",
+          "description": "Suhu tetap naik turun lebih dari 72 jam",
+          "outcomeId": "out-demam-periksa"
+        }
+      ]
+    },
+    "demam-3": {
+      "id": "demam-3",
+      "question": "Apakah demam disertai batuk, pilek, atau sakit tenggorokan?",
+      "options": [
+        {
+          "label": "Ya, disertai gejala flu ringan",
+          "outcomeId": "out-demam-ispa-ringan"
+        },
+        {
+          "label": "Tidak, hanya demam ringan & pegal",
+          "outcomeId": "out-demam-ringan"
+        }
+      ]
+    },
+    "kepala-1": {
+      "id": "kepala-1",
+      "question": "Apakah sakit kepala muncul tiba-tiba sangat hebat atau disertai gangguan saraf?",
+      "helperText": "Misalnya bicara pelo, lemah satu sisi tubuh, penglihatan ganda, atau pasca benturan kepala.",
+      "options": [
+        {
+          "label": "Ya, mendadak sangat hebat / ada gangguan saraf",
+          "outcomeId": "out-kepala-darurat"
+        },
+        {
+          "label": "Tidak, muncul bertahap dan masih tertahankan",
+          "nextNodeId": "kepala-2"
+        }
+      ]
+    },
+    "kepala-2": {
+      "id": "kepala-2",
+      "question": "Bagaimana karakter nyeri kepala yang paling mendekati?",
+      "options": [
+        {
+          "label": "Terasa tegang / seperti diikat di kedua sisi atau tengkuk",
+          "description": "Sering muncul saat lelah, stres, atau menatap layar lama",
+          "nextNodeId": "kepala-3"
+        },
+        {
+          "label": "Berdenyut di satu sisi, disertai mual atau silau cahaya",
+          "description": "Ciri khas nyeri berdenyut unilateral",
+          "outcomeId": "out-kepala-migrain"
+        }
+      ]
+    },
+    "kepala-3": {
+      "id": "kepala-3",
+      "question": "Apakah Anda kurang minum atau kurang tidur dalam 24 jam terakhir?",
+      "options": [
+        {
+          "label": "Ya, kurang tidur atau jarang minum air",
+          "outcomeId": "out-kepala-tegang"
+        },
+        {
+          "label": "Tidak, pola tidur & minum sudah cukup",
+          "outcomeId": "out-kepala-tegang"
+        }
+      ]
+    },
+    "cerna-1": {
+      "id": "cerna-1",
+      "question": "Apakah ada nyeri perut hebat, muntah terus-menerus, atau BAB berdarah/hitam?",
+      "options": [
+        {
+          "label": "Ya, ada gejala berat tersebut",
+          "outcomeId": "out-cerna-darurat"
+        },
+        {
+          "label": "Tidak ada",
+          "nextNodeId": "cerna-2"
+        }
+      ]
+    },
+    "cerna-2": {
+      "id": "cerna-2",
+      "question": "Keluhan pencernaan mana yang paling dominan?",
+      "options": [
+        {
+          "label": "Perih di ulu hati, kembung, atau rasa asam naik ke dada",
+          "nextNodeId": "cerna-3"
+        },
+        {
+          "label": "BAB encer / diare lebih dari 3 kali sehari",
+          "outcomeId": "out-cerna-diare"
+        }
+      ]
+    },
+    "cerna-3": {
+      "id": "cerna-3",
+      "question": "Apakah keluhan muncul setelah terlambat makan atau makan pedas/kopi?",
+      "options": [
+        {
+          "label": "Ya, setelah telat makan atau makan pemicu",
+          "outcomeId": "out-cerna-maag"
+        },
+        {
+          "label": "Tidak yakin / muncul mendadak",
+          "outcomeId": "out-cerna-maag"
+        }
+      ]
+    },
+    "napas-1": {
+      "id": "napas-1",
+      "question": "Apakah disertai sesak napas, napas berbunyi (mengi), atau nyeri dada saat bernapas?",
+      "options": [
+        {
+          "label": "Ya, terasa sesak atau nyeri dada",
+          "outcomeId": "out-napas-darurat"
+        },
+        {
+          "label": "Tidak, pernapasan lega",
+          "nextNodeId": "napas-2"
+        }
+      ]
+    },
+    "napas-2": {
+      "id": "napas-2",
+      "question": "Sudah berapa lama batuk atau pilek dirasakan?",
+      "options": [
+        {
+          "label": "1–7 hari (gejala akut ringan)",
+          "nextNodeId": "napas-3"
+        },
+        {
+          "label": "Lebih dari 2 minggu tidak kunjung membaik",
+          "outcomeId": "out-napas-kronis"
+        }
+      ]
+    },
+    "napas-3": {
+      "id": "napas-3",
+      "question": "Apakah lebih dominan bersin & hidung berair bening tanpa demam?",
+      "options": [
+        {
+          "label": "Ya, terutama pagi hari atau saat terkena debu",
+          "outcomeId": "out-napas-alergi"
+        },
+        {
+          "label": "Tidak, disertai tenggorokan gatal atau badan meriang",
+          "outcomeId": "out-napas-flu"
+        }
+      ]
+    },
+    "lelah-1": {
+      "id": "lelah-1",
+      "question": "Apakah kelelahan disertai pusing seperti mau pingsan, berdebar, atau sesak saat aktivitas ringan?",
+      "options": [
+        {
+          "label": "Ya, terasa sangat lemah atau sesak",
+          "outcomeId": "out-lelah-periksa"
+        },
+        {
+          "label": "Tidak, hanya terasa lesu & kurang energi",
+          "nextNodeId": "lelah-2"
+        }
+      ]
+    },
+    "lelah-2": {
+      "id": "lelah-2",
+      "question": "Apakah belakangan ini jam tidur kurang dari 6 jam atau asupan makan/minum tidak teratur?",
+      "options": [
+        {
+          "label": "Ya, pola tidur atau makan sedang berantakan",
+          "outcomeId": "out-lelah-gayahidup"
+        },
+        {
+          "label": "Tidak, istirahat cukup namun lemas berlangsung > 2 minggu",
+          "outcomeId": "out-lelah-periksa"
+        }
+      ]
+    }
+  },
+  "outcomes": {
+    "out-demam-darurat": {
+      "id": "out-demam-darurat",
+      "title": "Perlu Evaluasi Medis Segera",
+      "urgency": "segera",
+      "summary": "Kombinasi demam dengan tanda penyerta berat memerlukan pemeriksaan langsung oleh dokter di IGD atau fasilitas kesehatan terdekat.",
+      "possibleConditions": [
+        {
+          "name": "Infeksi sistemik atau komplikasi infeksi akut",
+          "note": "Memerlukan pemeriksaan fisik dan tes penunjang langsung oleh tenaga medis."
+        }
+      ],
+      "selfCare": [
+        "Segera menuju IGD atau klinik terdekat bersama pendamping.",
+        "Jangan menunda pemeriksaan dengan hanya meminum obat penurun panas.",
+        "Catat waktu munculnya gejala untuk disampaikan kepada dokter."
+      ],
+      "redFlags": [
+        "Sesak napas atau napas cepat",
+        "Kaku kuduk (leher terasa sangat kaku saat menunduk)",
+        "Penurunan kesadaran, kejang, atau ruam merah meluas"
+      ],
+      "relatedArticleSlugs": ["cara-mengelola-demam-di-rumah-dengan-aman"],
+      "source": "Kemenkes RI & WHO — Triase Gejala Demam Akut"
+    },
+    "out-demam-periksa": {
+      "id": "out-demam-periksa",
+      "title": "Disarankan Konsultasi Dokter & Cek Lab",
+      "urgency": "perhatian",
+      "summary": "Demam yang bertahan 3 hari atau lebih sebaiknya diperiksakan ke dokter agar penyebab pastinya dapat dipastikan (misalnya pemeriksaan darah).",
+      "possibleConditions": [
+        {
+          "name": "Infeksi virus berkepanjangan atau infeksi bakteri",
+          "note": "Di wilayah tropis seperti Indonesia, demam > 3 hari juga perlu menyingkirkan kemungkinan DBD atau tifoid."
+        }
+      ],
+      "selfCare": [
+        "Jadwalkan kunjungan ke puskesmas, klinik, atau dokter umum hari ini.",
+        "Tetap penuhi asupan cairan dan makan makanan lunak bergizi.",
+        "Gunakan parasetamol sesuai aturan pakai bila suhu tinggi membuat tidak nyaman."
+      ],
+      "redFlags": [
+        "Muncul bintik merah di kulit, mimisan, atau gusi berdarah",
+        "Muntah terus-menerus hingga tidak bisa minum",
+        "Urine menjadi sangat sedikit atau gelap"
+      ],
+      "relatedArticleSlugs": [
+        "cara-mengelola-demam-di-rumah-dengan-aman",
+        "hidrasi-optimal-tanda-tubuh-kurang-cairan"
+      ],
+      "source": "Kemenkes RI — Pedoman Tatalaksana Demam"
+    },
+    "out-demam-ispa-ringan": {
+      "id": "out-demam-ispa-ringan",
+      "title": "Kemungkinan Infeksi Saluran Napas Ringan (Flu Biasa)",
+      "urgency": "ringan",
+      "summary": "Demam kurang dari 3 hari disertai batuk atau pilek umumnya mengarah pada infeksi virus saluran pernapasan atas ringan yang dapat membaik dengan istirahat.",
+      "possibleConditions": [
+        {
+          "name": "Common Cold / Flu Biasa",
+          "note": "Umumnya mereda dalam 3–7 hari dengan perawatan suportif."
+        },
+        {
+          "name": "Faringitis virus ringan",
+          "note": "Ditandai tenggorokan kering atau gatal disertai demam ringan."
+        }
+      ],
+      "selfCare": [
+        "Istirahat cukup 7–9 jam dan kurangi aktivitas berat sementara.",
+        "Perbanyak minum air hangat, kuah kaldu, atau teh hangat tanpa kafein.",
+        "Kompres hangat bila demam terasa mengganggu dan gunakan masker agar tidak menulari orang sekitar."
+      ],
+      "redFlags": [
+        "Demam bertahan lebih dari 3 hari tanpa turun",
+        "Muncul sesak napas atau nyeri dada",
+        "Tidak mampu menelan cairan sama sekali"
+      ],
+      "relatedArticleSlugs": [
+        "cara-mengelola-demam-di-rumah-dengan-aman",
+        "mengatasi-batuk-pilek-dan-gangguan-lambung-ringan"
+      ],
+      "source": "Kemenkes RI & WHO — Self-Care ISPA Ringan"
+    },
+    "out-demam-ringan": {
+      "id": "out-demam-ringan",
+      "title": "Demam Ringan Tahap Awal",
+      "urgency": "ringan",
+      "summary": "Demam baru muncul tanpa gejala berat sering kali merupakan respons awal tubuh terhadap kelelahan atau infeksi virus ringan.",
+      "possibleConditions": [
+        {
+          "name": "Respons imun awal / infeksi virus ringan",
+          "note": "Pantau suhu tubuh dan perkembangan gejala selama 48 jam ke depan."
+        }
+      ],
+      "selfCare": [
+        "Minum air putih lebih banyak dari biasanya untuk mencegah dehidrasi.",
+        "Kenakan pakaian tipis dan istirahat di ruangan yang sejuk.",
+        "Pantau suhu tubuh setiap 6 jam."
+      ],
+      "redFlags": [
+        "Demam berlanjut melewati hari ke-3",
+        "Suhu mencapai ≥ 39,5°C",
+        "Disertai muntah hebat, ruam kulit, atau lemas ekstrem"
+      ],
+      "relatedArticleSlugs": [
+        "cara-mengelola-demam-di-rumah-dengan-aman",
+        "hidrasi-optimal-tanda-tubuh-kurang-cairan"
+      ],
+      "source": "Kemenkes RI — Panduan Perawatan Demam di Rumah"
+    },
+    "out-kepala-darurat": {
+      "id": "out-kepala-darurat",
+      "title": "Segera Periksa ke IGD / Fasilitas Kesehatan",
+      "urgency": "segera",
+      "summary": "Sakit kepala mendadak yang sangat hebat atau disertai gejala saraf memerlukan penanganan medis darurat segera.",
+      "possibleConditions": [
+        {
+          "name": "Kondisi neurologis akut",
+          "note": "Membutuhkan pemeriksaan dokter dan pencitraan medis bila diperlukan."
+        }
+      ],
+      "selfCare": [
+        "Segera ke IGD terdekat atau hubungi layanan gawat darurat.",
+        "Jangan mengemudi sendiri menuju rumah sakit."
+      ],
+      "redFlags": [
+        "Nyeri kepala terberat yang pernah dirasakan secara mendadak",
+        "Wajah mencong, bicara cadel, atau lengan/tungkai melemah",
+        "Riwayat benturan kepala baru-baru ini"
+      ],
+      "relatedArticleSlugs": ["pertolongan-pertama-sakit-kepala-tegang-dan-migrain"],
+      "source": "WHO — Emergency Headache Red Flags"
+    },
+    "out-kepala-migrain": {
+      "id": "out-kepala-migrain",
+      "title": "Kemungkinan Migrain Ringan–Sedang",
+      "urgency": "ringan",
+      "summary": "Nyeri kepala berdenyut di satu sisi yang disertai mual atau sensitivitas terhadap cahaya sering mengarah pada migrain.",
+      "possibleConditions": [
+        {
+          "name": "Migrain tanpa aura / dengan aura",
+          "note": "Dapat dipicu stres, kurang tidur, perubahan hormon, atau telat makan."
+        }
+      ],
+      "selfCare": [
+        "Beristirahat di ruangan yang tenang dan redup lampu.",
+        "Kompres dingin di dahi atau pelipis selama 15 menit.",
+        "Minum air putih yang cukup dan pertimbangkan pereda nyeri bebas jika diperlukan."
+      ],
+      "redFlags": [
+        "Sakit kepala makin berat setiap hari atau tidak mempan dengan istirahat",
+        "Disertai demam tinggi, leher kaku, atau gangguan penglihatan menetap",
+        "Frekuensi serangan meningkat drastis (> 4 kali sebulan)"
+      ],
+      "relatedArticleSlugs": [
+        "pertolongan-pertama-sakit-kepala-tegang-dan-migrain",
+        "hidrasi-optimal-tanda-tubuh-kurang-cairan"
+      ],
+      "source": "WHO — Headache Disorders Fact Sheet"
+    },
+    "out-kepala-tegang": {
+      "id": "out-kepala-tegang",
+      "title": "Kemungkinan Sakit Kepala Tegang (Tension Headache)",
+      "urgency": "ringan",
+      "summary": "Rasa berat atau seperti terikat di kepala dan tengkuk umumnya terkait ketegangan otot, paparan layar berlebih, kurang tidur, atau dehidrasi ringan.",
+      "possibleConditions": [
+        {
+          "name": "Tension-Type Headache",
+          "note": "Jenis sakit kepala paling umum dan umumnya tidak berbahaya."
+        },
+        {
+          "name": "Dehidrasi ringan / kelelahan mata",
+          "note": "Sering membaik setelah rehidrasi dan jeda dari layar gawai."
+        }
+      ],
+      "selfCare": [
+        "Minum 1–2 gelas air putih dan istirahatkan mata dari layar selama 20–30 menit.",
+        "Lakukan peregangan lembut pada otot leher dan bahu.",
+        "Kompres hangat pada bagian tengkuk serta pastikan tidur malam 7–8 jam."
+      ],
+      "redFlags": [
+        "Nyeri muncul mendadak sangat hebat",
+        "Disertai muntah menyemprot, demam tinggi, atau gangguan keseimbangan",
+        "Tidak membaik setelah 3 hari"
+      ],
+      "relatedArticleSlugs": [
+        "pertolongan-pertama-sakit-kepala-tegang-dan-migrain",
+        "hidrasi-optimal-tanda-tubuh-kurang-cairan"
+      ],
+      "source": "Kemenkes RI — Edukasi Nyeri Kepala Primer"
+    },
+    "out-cerna-darurat": {
+      "id": "out-cerna-darurat",
+      "title": "Memerlukan Pemeriksaan Medis Segera",
+      "urgency": "segera",
+      "summary": "Nyeri perut hebat, muntah terus-menerus, atau perdarahan saluran cerna adalah tanda bahaya yang harus segera diperiksa dokter.",
+      "possibleConditions": [
+        {
+          "name": "Gangguan saluran cerna akut atau perdarahan lambung",
+          "note": "Memerlukan pemeriksaan fisik dan penanganan cairan/medis di fasilitas kesehatan."
+        }
+      ],
+      "selfCare": [
+        "Segera kunjungi IGD atau dokter terdekat.",
+        "Hentikan konsumsi makanan padat sementara jika masih muntah hebat."
+      ],
+      "redFlags": [
+        "BAB berwarna hitam pekat atau berdarah merah segar",
+        "Muntah berwarna cokelat/darah atau tidak bisa masuk cairan sama sekali",
+        "Nyeri perut kanan bawah yang makin tajam atau perut terasa keras seperti papan"
+      ],
+      "relatedArticleSlugs": ["mengatasi-batuk-pilek-dan-gangguan-lambung-ringan"],
+      "source": "Kemenkes RI — Kegawatdaruratan Saluran Cerna"
+    },
+    "out-cerna-diare": {
+      "id": "out-cerna-diare",
+      "title": "Diare Akut — Fokus Cegah Dehidrasi",
+      "urgency": "perhatian",
+      "summary": "Diare akut umumnya disebabkan infeksi saluran cerna ringan atau makanan kurang higienis. Prioritas utama adalah mengganti cairan dan elektrolit yang hilang.",
+      "possibleConditions": [
+        {
+          "name": "Gastroenteritis akut ringan",
+          "note": "Sebagian besar membaik dalam 2–3 hari dengan rehidrasi oral yang tepat."
+        }
+      ],
+      "selfCare": [
+        "Minum larutan oralit setiap kali selesai BAB cair.",
+        "Konsumsi makanan lunak rendah serat sementara (bubur, pisang, sup bening).",
+        "Hindari susu tinggi lemak, kopi, dan makanan pedas hingga pulih."
+      ],
+      "redFlags": [
+        "Tanda dehidrasi berat: sangat haus, mulut kering, lemas, tidak buang air kecil > 6 jam",
+        "Diare berlangsung lebih dari 3 hari atau disertai demam tinggi",
+        "Terdapat darah atau lendir pada tinja"
+      ],
+      "relatedArticleSlugs": [
+        "hidrasi-optimal-tanda-tubuh-kurang-cairan",
+        "mengatasi-batuk-pilek-dan-gangguan-lambung-ringan"
+      ],
+      "source": "WHO & Kemenkes RI — Tatalaksana Diare Akut"
+    },
+    "out-cerna-maag": {
+      "id": "out-cerna-maag",
+      "title": "Kemungkinan Dispepsia / Maag Ringan",
+      "urgency": "ringan",
+      "summary": "Perih di ulu hati, kembung, atau mual ringan tanpa tanda bahaya sering berkaitan dengan iritasi asam lambung (dispepsia/GERD ringan).",
+      "possibleConditions": [
+        {
+          "name": "Dispepsia fungsional / Gastritis ringan",
+          "note": "Dipicu jadwal makan tidak teratur, kopi, makanan pedas/berlemak, atau stres."
+        }
+      ],
+      "selfCare": [
+        "Makan porsi kecil namun lebih sering (setiap 3–4 jam).",
+        "Hindari langsung berbaring minimal 2–3 jam setelah makan.",
+        "Batasi kopi, minuman bersoda, cokelat, dan makanan asam/pedas sementara; antasida bebas dapat membantu meredakan perih."
+      ],
+      "redFlags": [
+        "Nyeri menjalar ke dada kiri, lengan, atau rahang (waspada masalah jantung)",
+        "Muntah terus-menerus atau tinja berwarna hitam",
+        "Berat badan turun tanpa sebab jelas atau keluhan berlangsung > 2 minggu"
+      ],
+      "relatedArticleSlugs": [
+        "mengatasi-batuk-pilek-dan-gangguan-lambung-ringan",
+        "panduan-isi-piringku-nutrisi-harian"
+      ],
+      "source": "Kemenkes RI — Edukasi Kesehatan Lambung"
+    },
+    "out-napas-darurat": {
+      "id": "out-napas-darurat",
+      "title": "Segera Evaluasi ke IGD / Dokter",
+      "urgency": "segera",
+      "summary": "Batuk yang disertai sesak napas, mengi berat, atau nyeri dada memerlukan evaluasi medis secepatnya.",
+      "possibleConditions": [
+        {
+          "name": "Gangguan saluran napas bawah / serangan asma / infeksi paru",
+          "note": "Memerlukan pemeriksaan saturasi oksigen dan auskultasi paru oleh dokter."
+        }
+      ],
+      "selfCare": [
+        "Segera menuju IGD atau klinik terdekat.",
+        "Duduk dengan posisi tegak agak condong ke depan agar napas lebih lega sambil menunggu pertolongan."
+      ],
+      "redFlags": [
+        "Sulit berbicara kalimat lengkap karena terengah-engah",
+        "Bibir atau ujung jari tampak kebiruan",
+        "Nyeri dada tajam saat menarik napas"
+      ],
+      "relatedArticleSlugs": ["mengatasi-batuk-pilek-dan-gangguan-lambung-ringan"],
+      "source": "WHO — Respiratory Distress Warning Signs"
+    },
+    "out-napas-kronis": {
+      "id": "out-napas-kronis",
+      "title": "Perlu Pemeriksaan Dokter (Batuk > 2 Minggu)",
+      "urgency": "perhatian",
+      "summary": "Batuk atau pilek yang berlangsung lebih dari 14 hari memerlukan pemeriksaan langsung oleh dokter untuk memastikan penyebabnya.",
+      "possibleConditions": [
+        {
+          "name": "Batuk pasca-infeksi, alergi kronis, atau infeksi saluran napas spesifik",
+          "note": "Dokter dapat mengevaluasi apakah diperlukan tes dahak atau foto rontgen."
+        }
+      ],
+      "selfCare": [
+        "Periksakan diri ke puskesmas atau klinik dalam 1–2 hari ke depan.",
+        "Gunakan masker saat berinteraksi dengan keluarga atau di tempat umum.",
+        "Hindari paparan asap rokok dan debu."
+      ],
+      "redFlags": [
+        "Batuk disertai darah",
+        "Keringat malam berlebihan dan penurunan berat badan",
+        "Demam yang tidak kunjung reda atau sesak napas"
+      ],
+      "relatedArticleSlugs": ["mengatasi-batuk-pilek-dan-gangguan-lambung-ringan"],
+      "source": "Kemenkes RI — Pedoman Pemeriksaan Batuk Kronis"
+    },
+    "out-napas-alergi": {
+      "id": "out-napas-alergi",
+      "title": "Kemungkinan Rinitis Alergi Ringan",
+      "urgency": "ringan",
+      "summary": "Bersin berulang dan ingus bening tanpa demam yang dipicu debu atau udara dingin sering mengarah pada reaksi alergi saluran napas atas.",
+      "possibleConditions": [
+        {
+          "name": "Rinitis alergi",
+          "note": "Tidak menular dan membaik bila pemicu alergen dikurangi."
+        }
+      ],
+      "selfCare": [
+        "Bersihkan kamar dari debu dan ganti sarung bantal secara rutin.",
+        "Bilas hidung dengan larutan saline (NaCl 0,9%) atau hirup uap hangat.",
+        "Minum air putih cukup untuk membantu mengencerkan lendir."
+      ],
+      "redFlags": [
+        "Muncul mengi atau sesak napas",
+        "Lendir berubah kehijauan kental disertai nyeri hebat di pipi/dahi dan demam tinggi"
+      ],
+      "relatedArticleSlugs": ["mengatasi-batuk-pilek-dan-gangguan-lambung-ringan"],
+      "source": "WHO — Allergic Rhinitis Self-Care"
+    },
+    "out-napas-flu": {
+      "id": "out-napas-flu",
+      "title": "Kemungkinan ISPA Ringan (Batuk Pilek Biasa)",
+      "urgency": "ringan",
+      "summary": "Gejala batuk, pilek, atau tenggorokan gatal kurang dari 7 hari tanpa sesak napas umumnya disebabkan infeksi virus ringan.",
+      "possibleConditions": [
+        {
+          "name": "Common Cold / Influenza ringan",
+          "note": "Bersifat swasirna (dapat pulih sendiri) dalam 5–7 hari dengan istirahat."
+        }
+      ],
+      "selfCare": [
+        "Konsumsi minuman hangat (air madu-lemon untuk dewasa, sup hangat).",
+        "Istirahat cukup dan kurangi aktivitas padat sementara.",
+        "Kumur air garam hangat bila tenggorokan terasa gatal."
+      ],
+      "redFlags": [
+        "Gejala memberat setelah hari ke-5 atau bertahan > 14 hari",
+        "Timbul sesak napas, nyeri dada, atau demam tinggi menetap"
+      ],
+      "relatedArticleSlugs": [
+        "mengatasi-batuk-pilek-dan-gangguan-lambung-ringan",
+        "cara-mengelola-demam-di-rumah-dengan-aman"
+      ],
+      "source": "Kemenkes RI — Edukasi ISPA Ringan"
+    },
+    "out-lelah-gayahidup": {
+      "id": "out-lelah-gayahidup",
+      "title": "Kelelahan Terkait Pola Tidur & Nutrisi",
+      "urgency": "ringan",
+      "summary": "Tubuh lemas disertai jam tidur kurang atau asupan makan/minum tidak teratur umumnya disebabkan defisit pemulihan energi harian.",
+      "possibleConditions": [
+        {
+          "name": "Sleep debt & hidrasi/nutrisi kurang optimal",
+          "note": "Umumnya membaik dalam beberapa hari setelah perbaikan jadwal istirahat dan makan."
+        }
+      ],
+      "selfCare": [
+        "Prioritaskan tidur teratur 7–8 jam setiap malam selama 1 minggu ke depan.",
+        "Gunakan Kalkulator Kalori & Air Minum InfoMedika untuk mengecek kecukupan asupan harian Anda.",
+        "Lakukan peregangan ringan atau jalan kaki 15 menit di pagi hari."
+      ],
+      "redFlags": [
+        "Kelelahan berat tidak membaik meski sudah istirahat cukup > 2 minggu",
+        "Wajah tampak sangat pucat, jantung berdebar cepat, atau sesak saat naik tangga"
+      ],
+      "relatedArticleSlugs": [
+        "panduan-isi-piringku-nutrisi-harian",
+        "hidrasi-optimal-tanda-tubuh-kurang-cairan"
+      ],
+      "source": "Kemenkes RI — Pedoman Gaya Hidup Sehat CERDIK"
+    },
+    "out-lelah-periksa": {
+      "id": "out-lelah-periksa",
+      "title": "Disarankan Evaluasi Kesehatan Dasar",
+      "urgency": "perhatian",
+      "summary": "Kelelahan berkepanjangan (> 2 minggu) atau disertai pusing mau pingsan dan berdebar perlu diperiksakan ke dokter.",
+      "possibleConditions": [
+        {
+          "name": "Anemia, gangguan metabolik, atau gangguan tiroid",
+          "note": "Memerlukan pemeriksaan fisik dan tes darah sederhana (mis. cek Hb atau gula darah)."
+        }
+      ],
+      "selfCare": [
+        "Jadwalkan konsultasi dengan dokter umum untuk pemeriksaan darah dasar.",
+        "Hindari berdiri terlalu mendadak dari posisi duduk atau tidur.",
+        "Pastikan asupan zat besi dan cairan tercukupi sambil menunggu pemeriksaan."
+      ],
+      "redFlags": [
+        "Pingsan, nyeri dada, atau sesak napas saat istirahat",
+        "Jantung berdetak sangat cepat tidak beraturan"
+      ],
+      "relatedArticleSlugs": [
+        "panduan-isi-piringku-nutrisi-harian",
+        "mengenal-bmi-asia-pasifik-dan-risiko-metabolik"
+      ],
+      "source": "Kemenkes RI — Skrining Kesehatan Primer"
+    }
+  }
+}
