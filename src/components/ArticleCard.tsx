@@ -6,7 +6,7 @@ export function ArticleCard({ article }: { article: Article }) {
   return (
     <Link
       to={`/artikel/${article.slug}`}
-      className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-sm"
+      className="tactile-card group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 hover:border-teal-300"
     >
       <div>
         <div className="flex items-center justify-between gap-2 text-xs">
@@ -27,7 +27,7 @@ export function ArticleCard({ article }: { article: Article }) {
 
       <div className="mt-4 flex items-center gap-1 text-sm font-semibold text-teal-600">
         <span>Baca artikel</span>
-        <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+        <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
       </div>
     </Link>
   );

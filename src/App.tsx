@@ -6,7 +6,9 @@ import {
   Routes,
   useLocation,
 } from 'react-router-dom';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Layout } from './components/Layout';
+import { PageTransition } from './components/motion/PageTransition';
 import { HomePage } from './pages/HomePage';
 import { ArticlesPage } from './pages/ArticlesPage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
@@ -30,7 +32,7 @@ function NotFoundPage() {
       </p>
       <Link
         to="/"
-        className="mt-4 inline-block rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
+        className="tactile-btn mt-4 inline-block rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
       >
         Kembali ke Beranda
       </Link>
@@ -38,21 +40,75 @@ function NotFoundPage() {
   );
 }
 
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route
+          path="/"
+          element={
+            <PageTransition>
+              <HomePage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/artikel"
+          element={
+            <PageTransition>
+              <ArticlesPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/artikel/:slug"
+          element={
+            <PageTransition>
+              <ArticleDetailPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/kalkulator"
+          element={
+            <PageTransition>
+              <CalculatorPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/cek-gejala"
+          element={
+            <PageTransition>
+              <SymptomCheckerPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="*"
+          element={
+            <PageTransition>
+              <NotFoundPage />
+            </PageTransition>
+          }
+        />
+      </Routes>
+    </AnimatePresence>
+  );
+}
+
 export function App() {
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <Layout>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/artikel" element={<ArticlesPage />} />
-          <Route path="/artikel/:slug" element={<ArticleDetailPage />} />
-          <Route path="/kalkulator" element={<CalculatorPage />} />
-          <Route path="/cek-gejala" element={<SymptomCheckerPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </Layout>
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <ScrollToTop />
+        <Layout>
+          <AnimatedRoutes />
+        </Layout>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
 

@@ -9,6 +9,10 @@ import {
 } from 'lucide-react';
 import { ARTICLES } from '../data/articles';
 import { ArticleCard } from '../components/ArticleCard';
+import {
+  FadeInStagger,
+  FadeInStaggerItem,
+} from '../components/motion/FadeInStagger';
 
 const QUICK_FEATURES = [
   {
@@ -69,12 +73,12 @@ export function HomePage() {
               onChange={(e) => setSearchText(e.target.value)}
               placeholder="Cari topik kesehatan (mis. demam, nutrisi)..."
               aria-label="Cari topik kesehatan"
-              className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none"
+              className="tactile-input w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400"
             />
           </div>
           <button
             type="submit"
-            className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700"
+            className="tactile-btn rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-700"
           >
             Cari
           </button>
@@ -86,30 +90,31 @@ export function HomePage() {
         <h2 className="mb-4 text-lg font-bold text-slate-900 sm:text-xl">
           Akses Cepat
         </h2>
-        <div className="grid gap-4 md:grid-cols-3">
+        <FadeInStagger className="grid gap-4 md:grid-cols-3">
           {QUICK_FEATURES.map((item) => (
-            <Link
-              key={item.title}
-              to={item.to}
-              className="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-sm"
-            >
-              <span
-                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${item.iconBg}`}
+            <FadeInStaggerItem key={item.title}>
+              <Link
+                to={item.to}
+                className="tactile-card group flex h-full items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 hover:border-teal-300"
               >
-                <item.icon className="h-5 w-5" />
-              </span>
-              <div className="flex-1">
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-teal-700">
-                  {item.title}
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                  {item.description}
-                </p>
-              </div>
-              <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-teal-600" />
-            </Link>
+                <span
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${item.iconBg}`}
+                >
+                  <item.icon className="h-5 w-5" />
+                </span>
+                <div className="flex-1">
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-teal-700">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                    {item.description}
+                  </p>
+                </div>
+                <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:translate-x-1 group-hover:text-teal-600" />
+              </Link>
+            </FadeInStaggerItem>
           ))}
-        </div>
+        </FadeInStagger>
       </section>
 
       {/* Latest Articles */}
@@ -120,18 +125,20 @@ export function HomePage() {
           </h2>
           <Link
             to="/artikel"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-teal-600 hover:underline"
+            className="tactile-btn inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-semibold text-teal-600 hover:bg-teal-50"
           >
             <span>Lihat Semua</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <FadeInStagger className="grid gap-4 md:grid-cols-3">
           {latestArticles.map((article) => (
-            <ArticleCard key={article.slug} article={article} />
+            <FadeInStaggerItem key={article.slug}>
+              <ArticleCard article={article} />
+            </FadeInStaggerItem>
           ))}
-        </div>
+        </FadeInStagger>
       </section>
     </div>
   );

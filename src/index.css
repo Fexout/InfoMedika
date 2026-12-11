@@ -69,3 +69,48 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Tactile GPU-accelerated micro-interactions */
+.tactile-btn {
+  transition: transform 150ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
+}
+.tactile-btn:hover {
+  transform: translateY(-1px);
+}
+.tactile-btn:active {
+  transform: scale(0.98);
+}
+
+.tactile-card {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out;
+}
+.tactile-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -6px rgb(15 23 42 / 0.08);
+}
+.tactile-card:active {
+  transform: scale(0.985);
+}
+
+.tactile-input {
+  transition: border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+}
+.tactile-input:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgb(13 148 136 / 0.16);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-btn,
+  .tactile-card,
+  .tactile-input {
+    transition: none;
+  }
+  .tactile-btn:hover,
+  .tactile-btn:active,
+  .tactile-card:hover,
+  .tactile-card:active {
+    transform: none;
+  }
+}

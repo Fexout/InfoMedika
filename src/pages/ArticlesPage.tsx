@@ -1,8 +1,13 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { BookOpen, Search, X } from 'lucide-react';
 import { ARTICLES } from '../data/articles';
 import { ArticleCard } from '../components/ArticleCard';
+import {
+  FadeInStagger,
+  FadeInStaggerItem,
+} from '../components/motion/FadeInStagger';
 import type { ArticleCategory } from '../types/health';
 
 const CATEGORIES: ('Semua' | ArticleCategory)[] = [
@@ -60,14 +65,14 @@ export function ArticlesPage() {
             onChange={(e) => updateFilter(activeCategory, e.target.value)}
             placeholder="Ketik kata kunci artikel..."
             aria-label="Cari artikel"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:outline-none"
+            className="tactile-input w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white"
           />
           {query && (
             <button
               type="button"
               onClick={() => updateFilter(activeCategory, '')}
               aria-label="Hapus pencarian"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+              className="tactile-btn absolute right-3 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-700"
             >
               <X className="h-4 w-4" />
             </button>
@@ -75,32 +80,53 @@ export function ArticlesPage() {
         </div>
 
         <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-          {CATEGORIES.map((category) => (
-            <button
-              key={category}
-              type="button"
-              onClick={() => updateFilter(category, query)}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                activeCategory === category
-                  ? 'bg-teal-600 text-white'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 hover:text-teal-700'
-              }`}
-            >
-              {category}
-            </button>
-          ))}
+          {CATEGORIES.map((category) => {
+            const isActive = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => updateFilter(category, query)}
+                className={`tactile-btn relative shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  isActive
+                    ? 'text-white'
+                    : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 hover:text-teal-700'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="article-category-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-teal-600"
+                  />
+                )}
+                <span className="relative z-10">{category}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Grid or Empty State */}
+      {/* Staggered Grid or Empty State */}
       {filteredArticles.length > 0 ? (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <FadeInStagger
+          key={`${activeCategory}-${query}`}
+          staggerDelay={0.05}
+          className="grid gap-4 md:grid-cols-2 lg:grid-cols-3"
+        >
           {filteredArticles.map((article) => (
-            <ArticleCard key={article.slug} article={article} />
+            <FadeInStaggerItem key={article.slug}>
+              <ArticleCard article={article} />
+            </FadeInStaggerItem>
           ))}
-        </div>
+        </FadeInStagger>
       ) : (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+          className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center"
+        >
           <BookOpen className="mx-auto h-9 w-9 text-slate-300" />
           <p className="mt-3 text-sm font-bold text-slate-900">
             Artikel tidak ditemukan
@@ -111,11 +137,11 @@ export function ArticlesPage() {
           <button
             type="button"
             onClick={() => updateFilter('Semua', '')}
-            className="mt-4 rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-700"
+            className="tactile-btn mt-4 rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-700"
           >
             Reset Filter
           </button>
-        </div>
+        </motion.div>
       )}
     </div>
   );
